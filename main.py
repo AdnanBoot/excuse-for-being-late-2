@@ -15,6 +15,10 @@ EXCUSE = (
 
 
 def main() -> None:
+    # The gate rejects anything outside 1-200 chars, so fail loudly here
+    # instead of shipping an invalid entry.
+    if not (1 <= len(EXCUSE) <= 200) or not EXCUSE.strip():
+        raise SystemExit("excuse must be 1-200 non-blank characters")
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
